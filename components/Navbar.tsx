@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "next/link"; // Mantenemos Link para el menú si quieres, pero el logo usa <a>
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -11,7 +11,8 @@ export default function Navbar() {
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         
         {/* LOGO T-SQUARE (Blanco Puro) */}
-        <Link href="#inicio" className="flex items-center gap-3 group">
+        {/* 👇 AQUÍ ESTÁ EL CAMBIO: Usamos <a> en vez de <Link> para forzar el scroll */}
+        <a href="#inicio" className="flex items-center gap-3 group cursor-pointer">
           <div className="relative w-10 h-10 flex items-center justify-center bg-white/5 rounded-lg border border-white/10 shadow-sm transition-all duration-300 group-hover:border-white group-hover:bg-white/10 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]">
              <span className="font-bold text-xl text-gray-400 transition-all duration-300 group-hover:text-white group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,1)]">
                T
@@ -22,10 +23,10 @@ export default function Navbar() {
               TECH<span className="font-light text-gray-400">STORE</span>
             </span>
             <span className="text-[0.6rem] font-medium text-white uppercase tracking-[0.25em] leading-none mt-1">
-              Hardware
+              Hardware & Systems
             </span>
           </div>
-        </Link>
+        </a>
 
         {/* BOTÓN HAMBURGUESA (Móvil) */}
         <button 
@@ -68,18 +69,19 @@ export default function Navbar() {
   );
 }
 
-// Componente de Links Actualizado
+// Componente de Links
 function NavLinks({ onClick }: { onClick?: () => void }) {
   const links = [
     { name: "Hardware", href: "#hardware" },
     { name: "Servicios", href: "#servicios" },
-    { name: "Nosotros", href: "#nosotros" }, 
+    { name: "Nosotros", href: "#nosotros" },
   ];
 
   return (
     <>
       {links.map((link) => (
         <li key={link.name}>
+          {/* Aquí también es buena práctica usar <a> si Link falla, pero probemos primero solo el logo */}
           <Link 
             href={link.href}
             onClick={onClick}

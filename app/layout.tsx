@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-// 👇 FÍJATE EN ESTA LÍNEA: Usamos "../" para subir un nivel
 import Navbar from "../components/Navbar"; 
 import Footer from "../components/Footer";
 
@@ -19,12 +18,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${inter.className} min-h-screen bg-linear-to-b from-[#000000] via-[#1a1a1a] to-[#2d2d2d] text-white`}>
-        {/* 👇 Aquí colocamos el componente */}
+      {/* CAMBIO AQUÍ: 
+          1. Quité el 'bg-linear-to-b...' para que se vea el fondo Matrix del CSS.
+          2. Dejé 'min-h-screen' y 'text-white'.
+      */}
+      <body className={`${inter.className} min-h-screen text-white`}>
         <Navbar />
-        
         {children}
-        
         <Footer />
       </body>
     </html>

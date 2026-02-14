@@ -50,7 +50,7 @@ export default function Services() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.15 }} 
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               className="group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] hover:-translate-y-2 backdrop-blur-sm"
             >
               {/* Icono con fondo circular y borde fino */}

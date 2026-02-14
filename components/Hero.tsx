@@ -40,7 +40,7 @@ export default function Hero() {
               TECH<span className="font-light text-gray-400">STORE</span>
               <br /> 
               {/* Subtítulo un poco más pequeño para dar jerarquía */}
-              <span className="text-3xl md:text-5xl font-light text-gray-300 tracking-normal">Gaming & Streaming</span>
+              <span className="text-3xl md:text-5xl font-light text-gray-300 tracking-normal">Hardware & Systems</span>
             </h1>
           </motion.div>
           
